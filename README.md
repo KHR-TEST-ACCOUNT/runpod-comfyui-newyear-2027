@@ -7,21 +7,22 @@
 
 ## 使い方
 
-1. テンプレートを開き、VRAM 24GB 以上の GPU を選んで Deploy します。
+1. テンプレートを開き、GPU を選んで Deploy Pod を押します。おすすめは A40（VRAM 48GB・RAM 50GB）です。ストレージは足さなくて大丈夫です。
 2. Pod の Logs に「ComfyUI が開けます」と出たら、その下の URL を開きます。URL は自分専用です。ほかの人に見せないでください。
-3. 「ALL MODELS ARE READY」と出たら、ComfyUI で R キーを押し、Run を押します。
+3. 「ALL MODELS ARE READY」と出たら、ComfyUI で R キーを押し、「実行する」（Run）を押します。
 4. W キーで一覧を開くと、お年玉のワークフローが 2 本入っています。
-5. 終わったら Stop（止める）か Terminate（消す）。作ったものを残したいときは、先に保存します。
+5. 終わったら、作ったものを手元に保存してから、Terminate（削除）します。Stop でも、中身は消えます（残るストレージを付けていないため）。
 
 自分でパスワードを決めたいときは、環境変数 `COMFYUI_PASSWORD` に 12 文字以上で入れます。
 
 ## 中身
 
 - Runpod 公式の ComfyUI イメージ（ComfyUI v0.48.0・CUDA 12.8）: https://github.com/runpod/containers
+- ComfyUI 公式の修正 1 行（v0.48.0 で P-Image-OSS が指示文を無視する不具合。v0.49.0 に入っている PR #18368）
 - ワークフロー 2 本（画像を作る・直す／動画をテキストか画像 1 枚から作る）
 - カスタムノード: comfyui-minimaxh3-accelerator v1.1.0（MIT。`custom_nodes/` に LICENSE を同梱）
 - モデルは同梱していません。起動のときに、`hakase/models.txt` の配布元から Pod の中へ直接ダウンロードします。
-- モデルは、止めると消える側のディスクに置きます（止めている間の保存の料金を減らすため）。次の起動で、もう一度ダウンロードします。
+- モデルは、起動のたびにダウンロードします（片づけたあとに、保存の料金がかからないようにするため）。
 
 ## モデルのライセンス
 
@@ -34,11 +35,11 @@
 
 A light Runpod template for the three-day New Year beginner series by AI-Hakase. It works until January 17, 2027 (JST).
 
-1. Open the template, pick a GPU with 24 GB of VRAM or more, and deploy.
+1. Open the template, pick a GPU, and press Deploy Pod. The A40 (48 GB VRAM, 50 GB RAM) is recommended. You do not need to add storage.
 2. When the pod logs show "ComfyUI is ready", open the URL below it. Keep that URL private.
 3. When the logs show "ALL MODELS ARE READY", press R in ComfyUI, then Run.
 4. Press W to find the two bundled workflows.
-5. Stop or terminate the pod when you are done.
+5. When you are done, save your files to your computer, then terminate the pod. Without added storage, stopping the pod also erases them.
 
 No token is needed; you only pay Runpod for GPU time and storage. Models are downloaded from their publishers when the pod starts. MiniMax H3 and the weights based on it are under the MiniMax H3 Community License, which limits the regions and uses: please read it first.
 

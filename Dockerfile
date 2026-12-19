@@ -4,6 +4,8 @@ FROM runpod/comfyui:4.2.1-comfyuiv0.48.0-cuda12.8@sha256:a028f9bb73dc5a90cdc838c
 
 # /opt/comfyui-baked is what the official start script copies to the workspace on first boot.
 COPY --link custom_nodes/ /opt/comfyui-baked/custom_nodes/
+# ComfyUI v0.48.0 ignores the prompt of P-Image-OSS / P-H3-Image. This is the upstream one-line fix (PR #18368, in v0.49.0).
+COPY --link patches/comfy/ /opt/comfyui-baked/comfy/
 COPY --link user/ /opt/comfyui-baked/user/
 COPY --link --chmod=755 hakase/ /opt/hakase/
 
