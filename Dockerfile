@@ -7,6 +7,7 @@ COPY --link custom_nodes/ /opt/comfyui-baked/custom_nodes/
 # ComfyUI v0.48.0 ignores the prompt of P-Image-OSS / P-H3-Image. This is the upstream one-line fix (PR #18368, in v0.49.0).
 COPY --link patches/comfy/ /opt/comfyui-baked/comfy/
 COPY --link user/ /opt/comfyui-baked/user/
+COPY --link input/ /opt/comfyui-baked/input/
 COPY --link --chmod=755 hakase/ /opt/hakase/
 
 ENV HAKASE_EXPIRES_AT=2027-01-18T00:00:00+09:00
