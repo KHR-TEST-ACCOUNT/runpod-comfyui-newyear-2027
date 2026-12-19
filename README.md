@@ -11,7 +11,7 @@
 2. Pod の Logs に「ComfyUI が開けます」と出たら、その下の URL を開きます。URL は自分専用です。ほかの人に見せないでください。
 3. 「ALL MODELS ARE READY」と出たら、ComfyUI で R キーを押し、「実行する」（Run）を押します。
 4. W キーで一覧を開くと、お年玉のワークフローが 2 本入っています。
-5. 終わったら、作ったものを手元に保存してから、Terminate（削除）します。Stop でも、中身は消えます（残るストレージを付けていないため）。
+5. 終わったら、作ったものを手元に保存してから、Stop → Terminate（削除）の順に片づけます。Stop だけでも、中身は消えます（残るストレージを付けていないため）。
 
 自分でパスワードを決めたいときは、環境変数 `COMFYUI_PASSWORD` に 12 文字以上で入れます。
 
@@ -39,7 +39,7 @@ A light Runpod template for the three-day New Year beginner series by AI-Hakase.
 2. When the pod logs show "ComfyUI is ready", open the URL below it. Keep that URL private.
 3. When the logs show "ALL MODELS ARE READY", press R in ComfyUI, then Run.
 4. Press W to find the two bundled workflows.
-5. When you are done, save your files to your computer, then terminate the pod. Without added storage, stopping the pod also erases them.
+5. When you are done, save your files to your computer, then Stop and Terminate the pod. Without added storage, stopping the pod also erases them.
 
 No token is needed; you only pay Runpod for GPU time and storage. Models are downloaded from their publishers when the pod starts. MiniMax H3 and the weights based on it are under the MiniMax H3 Community License, which limits the regions and uses: please read it first.
 
