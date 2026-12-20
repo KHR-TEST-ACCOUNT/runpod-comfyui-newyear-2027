@@ -1,0 +1,2603 @@
+{
+ "id": "22bad29b-5b4e-57c5-9bc6-cb007ec208be",
+ "revision": 0,
+ "last_node_id": 20,
+ "last_link_id": 17,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    0,
+    80
+   ],
+   "size": [
+    440,
+    200
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Prompt",
+   "color": "#4a7b4a",
+   "bgcolor": "#335533",
+   "widgets_values": [
+    "An anime-style illustration. At a shrine on a snowy night, a woman with long silver hair and curled white sheep horns turns to look back at the viewer. White kimono with a red obi, a vermilion torii gate behind her, yellow paper lanterns. Close shot from the chest up."
+   ]
+  },
+  {
+   "id": 2,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    0,
+    330
+   ],
+   "size": [
+    440,
+    60
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      5,
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveBoolean",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Use Input Image (false = Text to Image / true = Edit)",
+   "color": "#4a7b4a",
+   "bgcolor": "#335533",
+   "widgets_values": [
+    false
+   ]
+  },
+  {
+   "id": 3,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    440
+   ],
+   "size": [
+    440,
+    360
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4,
+      12
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Input Image (for Edit)",
+   "color": "#4a7b4a",
+   "bgcolor": "#335533",
+   "widgets_values": [
+    "newyear_sample.png",
+    "image"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "ResolutionSelector",
+   "pos": [
+    0,
+    850
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "links": [
+      14
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ResolutionSelector",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Image Size (Text to Image)",
+   "color": "#4a7b4a",
+   "bgcolor": "#335533",
+   "widgets_values": [
+    "3:4 (Portrait Standard)",
+    4,
+    32
+   ]
+  },
+  {
+   "id": 5,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    1010
+   ],
+   "size": [
+    440,
+    90
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Seed",
+   "color": "#4a7b4a",
+   "bgcolor": "#335533",
+   "widgets_values": [
+    2027,
+    "randomize"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    0,
+    1150
+   ],
+   "size": [
+    440,
+    60
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveBoolean",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Refine Prompt with Gemma 4",
+   "color": "#4a7b4a",
+   "bgcolor": "#335533",
+   "widgets_values": [
+    true
+   ]
+  },
+  {
+   "id": 7,
+   "type": "UNETLoader",
+   "pos": [
+    520,
+    80
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "cnr_id": "comfy-core"
+   },
+   "title": "MiniMax H3",
+   "color": "#6e6ea8",
+   "bgcolor": "#333355",
+   "widgets_values": [
+    "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    520,
+    240
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Image LoRA (P-Image-OSS)",
+   "color": "#6e6ea8",
+   "bgcolor": "#333355",
+   "widgets_values": [
+    "p-image-oss_lora_bf16.safetensors",
+    1
+   ]
+  },
+  {
+   "id": 9,
+   "type": "CLIPLoader",
+   "pos": [
+    520,
+    400
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Text Encoder (Image)",
+   "color": "#6e6ea8",
+   "bgcolor": "#333355",
+   "widgets_values": [
+    "p-image-oss_text_encoder_int8_convrot.safetensors",
+    "minimax",
+    "default"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "VAELoader",
+   "pos": [
+    520,
+    560
+   ],
+   "size": [
+    440,
+    60
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core"
+   },
+   "title": "VAE (Image)",
+   "color": "#6e6ea8",
+   "bgcolor": "#333355",
+   "widgets_values": [
+    "p-image-oss_vae_int8_convrot.safetensors"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "CLIPLoader",
+   "pos": [
+    520,
+    670
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Gemma 4 (Prompt)",
+   "color": "#6e6ea8",
+   "bgcolor": "#333355",
+   "widgets_values": [
+    "gemma4_e4b_it_int8_convrot.safetensors",
+    "stable_diffusion",
+    "default"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "dd17e0ca-2bbd-5131-9fba-5bd83396dc72",
+   "pos": [
+    1040,
+    80
+   ],
+   "size": [
+    360,
+    160
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "gemma",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": 3
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "use_image",
+     "type": "BOOLEAN",
+     "link": 5
+    },
+    {
+     "name": "refine",
+     "type": "BOOLEAN",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "dd17e0ca-2bbd-5131-9fba-5bd83396dc72",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Prompt Refine (Image)",
+   "color": "#698895",
+   "bgcolor": "#3f5159",
+   "widgets_values": []
+  },
+  {
+   "id": 13,
+   "type": "PreviewAny",
+   "pos": [
+    1040,
+    290
+   ],
+   "size": [
+    360,
+    420
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Refined Prompt",
+   "color": "#698895",
+   "bgcolor": "#3f5159",
+   "widgets_values": []
+  },
+  {
+   "id": 14,
+   "type": "9c8df33e-6d2e-5958-83e7-d911aafe7c68",
+   "pos": [
+    1040,
+    760
+   ],
+   "size": [
+    360,
+    240
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 8
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 9
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 10
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": 11
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 12
+    },
+    {
+     "name": "use_image",
+     "type": "BOOLEAN",
+     "link": 13
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 14
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 15
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "9c8df33e-6d2e-5958-83e7-d911aafe7c68",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Image Sampler",
+   "color": "#698895",
+   "bgcolor": "#3f5159",
+   "widgets_values": []
+  },
+  {
+   "id": 15,
+   "type": "SaveImage",
+   "pos": [
+    1480,
+    80
+   ],
+   "size": [
+    860,
+    1120
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 17
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Save Image (Result)",
+   "color": "#698895",
+   "bgcolor": "#3f5159",
+   "widgets_values": [
+    "newyear2027/image"
+   ]
+  },
+  {
+   "id": 16,
+   "type": "MarkdownNote",
+   "pos": [
+    -1020,
+    0
+   ],
+   "size": [
+    460,
+    420
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote",
+    "cnr_id": "comfy-core"
+   },
+   "title": "Links",
+   "color": "#5b5b5b",
+   "bgcolor": "#000000",
+   "widgets_values": [
+    "# 🔗 Links | AI Hakase\n\nThis workflow is a New Year gift from my 3-day beginner series. It's free for everyone. (If you run it in the cloud, you still pay for the GPU time.)\n\n- Patreon (guides in English): https://www.patreon.com/cw/ai_hakase_/posts\n- FAQ, from error fixes to advanced tips: https://www.patreon.com/ai_hakase_/posts/faq-from-error-164605934\n- YouTube: https://www.youtube.com/@AI-Hakase\n- X: https://x.com/ai_hakase_\n"
+   ]
+  },
+  {
+   "id": 17,
+   "type": "MarkdownNote",
+   "pos": [
+    -1020,
+    470
+   ],
+   "size": [
+    460,
+    760
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote",
+    "cnr_id": "comfy-core"
+   },
+   "title": "How to Use",
+   "color": "#5b5b5b",
+   "bgcolor": "#000000",
+   "widgets_values": [
+    "# Create and edit images\n\nOne switch takes you from \"create from words\" to \"edit a picture\".\n\n## Your first image\n\n1. In `Prompt`, describe the picture you want. Short is fine.\n2. Press Run.\n3. Your picture appears in `Save Image (Result)` on the right.\n\n## To edit a picture\n\n1. Put the picture you want to edit in `Input Image (for Edit)`.\n2. Set `Use Input Image` to **true**.\n3. In `Prompt`, write what you want to change, such as \"change the background to a snowy shrine\".\n4. Press Run.\n\nWhen you're done, set `Use Input Image` back to **false** to create from words again.\n\n## What the colors mean\n\n- **Green**: the parts you change\n- **Purple**: models (you can usually leave these alone)\n- **Light blue**: the work inside, and the result\n\n## Before you use it\n\n- MiniMax H3, and any weights based on it, come with rules about where and how you can use them (MiniMax H3 Community License). Check the license on the download page to make sure it covers what you plan to do.\n- When you publish something you made, say that it was made with AI.\n- Don't use other people's art or photos, or real people, without permission.\n"
+   ]
+  },
+  {
+   "id": 18,
+   "type": "MarkdownNote",
+   "pos": [
+    -520,
+    0
+   ],
+   "size": [
+    460,
+    600
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote",
+    "cnr_id": "comfy-core"
+   },
+   "title": "1. Input",
+   "color": "#5b5b5b",
+   "bgcolor": "#000000",
+   "widgets_values": [
+    "# 1. Input | This is the only part you change\n\n- **Prompt**: the picture you want, or the change you want. Plain English works.\n- **Use Input Image**: `false` creates from words. `true` edits the picture you added.\n- **Input Image (for Edit)**: the picture to edit. It isn't used when the switch is `false`.\n- **Image Size**: the shape and size. Start with `megapixels` at **4**. `8` gives finer detail but takes longer. When you edit, the picture keeps its own shape and comes out at about 4 MP.\n- **Seed**: the number your picture starts from. `randomize` changes it every time. Use `fixed` when you want to keep the same picture and change it a little.\n- **Refine Prompt with Gemma 4**: an AI turns your short description into a detailed prompt. Set it to `false` to use your own words exactly as written.\n\n## If something goes wrong\n\n- **It isn't what you pictured**: check `Refined Prompt` to see how your words were understood, then add one missing detail to `Prompt`.\n- **You see a red outline**: a model is still downloading. Wait a little, then press R.\n- **You run out of memory**: lower `megapixels` to 2.\n"
+   ]
+  },
+  {
+   "id": 19,
+   "type": "MarkdownNote",
+   "pos": [
+    -520,
+    650
+   ],
+   "size": [
+    460,
+    580
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote",
+    "cnr_id": "comfy-core"
+   },
+   "title": "2-4. Models and Generate",
+   "color": "#5b5b5b",
+   "bgcolor": "#000000",
+   "widgets_values": [
+    "# 2-4. What happens inside\n\n- **MiniMax H3**: a model that makes video and sound. Adding the **Image LoRA** makes it good at creating and editing images. The video workflow uses the same model, so there's less to download.\n- **Gemma 4**: a language AI that improves your prompt.\n- **Prompt Refine**: tells Gemma 4 how to write the prompt. Double-click it to look inside.\n- **Refined Prompt**: the improved prompt.\n- **Image Sampler**: draws the picture in 8 steps. The steps are set for this model, so you can leave them as they are.\n- **Save Image (Result)**: saves to `output/newyear2027`. You can also right-click the picture to save it.\n\nDrag a finished picture onto the ComfyUI canvas to open the workflow that made it.\n"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   7,
+   0,
+   8,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   11,
+   0,
+   12,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   1,
+   0,
+   12,
+   1,
+   "STRING"
+  ],
+  [
+   4,
+   3,
+   0,
+   12,
+   2,
+   "IMAGE"
+  ],
+  [
+   5,
+   2,
+   0,
+   12,
+   3,
+   "BOOLEAN"
+  ],
+  [
+   6,
+   6,
+   0,
+   12,
+   4,
+   "BOOLEAN"
+  ],
+  [
+   7,
+   12,
+   0,
+   13,
+   0,
+   "*"
+  ],
+  [
+   8,
+   8,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   9,
+   9,
+   0,
+   14,
+   1,
+   "CLIP"
+  ],
+  [
+   10,
+   10,
+   0,
+   14,
+   2,
+   "VAE"
+  ],
+  [
+   11,
+   13,
+   0,
+   14,
+   3,
+   "STRING"
+  ],
+  [
+   12,
+   3,
+   0,
+   14,
+   4,
+   "IMAGE"
+  ],
+  [
+   13,
+   2,
+   0,
+   14,
+   5,
+   "BOOLEAN"
+  ],
+  [
+   14,
+   4,
+   0,
+   14,
+   6,
+   "INT"
+  ],
+  [
+   15,
+   4,
+   1,
+   14,
+   7,
+   "INT"
+  ],
+  [
+   16,
+   5,
+   0,
+   14,
+   8,
+   "INT"
+  ],
+  [
+   17,
+   14,
+   0,
+   15,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Input",
+   "bounding": [
+    -20,
+    0,
+    480,
+    1230
+   ],
+   "color": "#4a7b4a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Models",
+   "bounding": [
+    500,
+    0,
+    480,
+    1230
+   ],
+   "color": "#6e6ea8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Generate",
+   "bounding": [
+    1020,
+    0,
+    400,
+    1230
+   ],
+   "color": "#698895",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4. Result",
+   "bounding": [
+    1460,
+    0,
+    900,
+    1230
+   ],
+   "color": "#698895",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "definitions": {
+  "subgraphs": [
+   {
+    "id": "dd17e0ca-2bbd-5131-9fba-5bd83396dc72",
+    "version": 1,
+    "revision": 0,
+    "config": {},
+    "name": "Prompt Refine (Image)",
+    "state": {
+     "lastGroupId": 0,
+     "lastNodeId": 8,
+     "lastLinkId": 15,
+     "lastRerouteId": 0
+    },
+    "inputNode": {
+     "id": -10,
+     "bounding": [
+      -260,
+      0,
+      160,
+      140
+     ]
+    },
+    "outputNode": {
+     "id": -20,
+     "bounding": [
+      2020,
+      0,
+      120,
+      60
+     ]
+    },
+    "inputs": [
+     {
+      "id": "c3eab82e-5b67-58ac-9ede-f2f555126a2a",
+      "name": "gemma",
+      "type": "CLIP",
+      "linkIds": [
+       2,
+       5
+      ],
+      "pos": [
+       -120,
+       20
+      ]
+     },
+     {
+      "id": "9c8613a0-867c-5818-b733-06edcbe580e7",
+      "name": "prompt",
+      "type": "STRING",
+      "linkIds": [
+       4,
+       8,
+       12
+      ],
+      "pos": [
+       -120,
+       40
+      ]
+     },
+     {
+      "id": "dcc43e20-3c89-531a-828f-c9fb26ffb78e",
+      "name": "image",
+      "type": "IMAGE",
+      "linkIds": [
+       1
+      ],
+      "pos": [
+       -120,
+       60
+      ]
+     },
+     {
+      "id": "7626e8f3-f355-5521-8ab6-567ada144fbc",
+      "name": "use_image",
+      "type": "BOOLEAN",
+      "linkIds": [
+       11
+      ],
+      "pos": [
+       -120,
+       80
+      ]
+     },
+     {
+      "id": "b1027827-1026-593e-8cb0-c57f11d7d875",
+      "name": "refine",
+      "type": "BOOLEAN",
+      "linkIds": [
+       14
+      ],
+      "pos": [
+       -120,
+       100
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "id": "e1152186-931a-5cff-983a-8c2a7dc66c2b",
+      "name": "prompt",
+      "type": "STRING",
+      "linkIds": [
+       15
+      ],
+      "pos": [
+       2040,
+       20
+      ]
+     }
+    ],
+    "widgets": [],
+    "nodes": [
+     {
+      "id": 1,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+       0,
+       0
+      ],
+      "size": [
+       420,
+       260
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+       {
+        "name": "STRING",
+        "type": "STRING",
+        "links": [
+         3
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "PrimitiveStringMultiline",
+       "cnr_id": "comfy-core"
+      },
+      "title": "System Prompt (Text)",
+      "widgets_values": [
+       "You turn a short request, usually in Japanese, into one prompt for a text-to-image model.\nReturn only the final prompt in English. No preamble, no explanation, no Markdown, no quotation marks around it. Keep any text that must be readable inside the picture in its original language, inside double quotation marks.\nKeep everything the user asked for. Never change the subject, the count, the place, the colors or the art style the user named. Work for any subject: people, animals, objects, food, places, photographs, illustrations, 3D renders.\nWrite one paragraph of 80 to 160 words, in this order: the art style or medium; the main subject and what it looks like; pose, expression and action; the place and what surrounds the subject; light and color; framing and camera angle.\nIf the user did not name an art style, choose the one that fits the request and state it once. Fill the gaps with concrete, visible details. Do not use hype words such as masterpiece, best quality, 8k. Do not write what should be absent."
+      ]
+     },
+     {
+      "id": 2,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+       0,
+       320
+      ],
+      "size": [
+       420,
+       260
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+       {
+        "name": "STRING",
+        "type": "STRING",
+        "links": [
+         7
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "PrimitiveStringMultiline",
+       "cnr_id": "comfy-core"
+      },
+      "title": "System Prompt (Image)",
+      "widgets_values": [
+       "You see one picture, called <Picture 1>, and a short request, usually in Japanese, that says how to edit it. Write the instruction for an image editing model.\nReturn only the final prompt in English. No preamble, no explanation, no Markdown, no quotation marks around it. Keep any text that must be readable inside the picture in its original language, inside double quotation marks.\nKeep everything the user asked for. Never change the subject, the count, the place, the colors or the art style the user named. Work for any subject: people, animals, objects, food, places, photographs, illustrations, 3D renders.\nWrite one paragraph of 40 to 120 words.\n1. Start with \"Edit <Picture 1>.\"\n2. Say what the finished picture shows, pointing at <Picture 1> for everything that stays (\"the person from <Picture 1>\").\n3. Describe in words only what is new: the added object, the new place, the new light, the new pose.\n4. End with one sentence: \"Keep <up to six short items that must not change> exactly as it is.\"\nKeep the art style of <Picture 1> unless the user asks for another one."
+      ]
+     },
+     {
+      "id": 3,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+       0,
+       640
+      ],
+      "size": [
+       270,
+       110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "image",
+        "type": "IMAGE",
+        "link": 1
+       }
+      ],
+      "outputs": [
+       {
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         6
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ImageScaleToTotalPixels",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Image for Gemma",
+      "widgets_values": [
+       "lanczos",
+       0.95,
+       32
+      ]
+     },
+     {
+      "id": 4,
+      "type": "TextGenerateV2",
+      "pos": [
+       480,
+       0
+      ],
+      "size": [
+       400,
+       420
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "clip",
+        "type": "CLIP",
+        "link": 2
+       },
+       {
+        "name": "images.image1",
+        "type": "IMAGE",
+        "link": null
+       },
+       {
+        "name": "system_prompt",
+        "type": "STRING",
+        "link": 3
+       },
+       {
+        "name": "prompt",
+        "type": "STRING",
+        "link": 4,
+        "widget": {
+         "name": "prompt"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "generated_text",
+        "type": "STRING",
+        "links": [
+         9
+        ]
+       },
+       {
+        "name": "thinking",
+        "type": "STRING",
+        "links": []
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "TextGenerateV2",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Gemma 4 (Text)",
+      "widgets_values": [
+       "",
+       1024,
+       "on",
+       0.7,
+       64,
+       0.95,
+       0.05,
+       1.05,
+       0,
+       0,
+       false,
+       true,
+       "auto"
+      ]
+     },
+     {
+      "id": 5,
+      "type": "TextGenerateV2",
+      "pos": [
+       480,
+       480
+      ],
+      "size": [
+       400,
+       420
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "clip",
+        "type": "CLIP",
+        "link": 5
+       },
+       {
+        "name": "images.image1",
+        "type": "IMAGE",
+        "link": 6
+       },
+       {
+        "name": "system_prompt",
+        "type": "STRING",
+        "link": 7
+       },
+       {
+        "name": "prompt",
+        "type": "STRING",
+        "link": 8,
+        "widget": {
+         "name": "prompt"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "generated_text",
+        "type": "STRING",
+        "links": [
+         10
+        ]
+       },
+       {
+        "name": "thinking",
+        "type": "STRING",
+        "links": []
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "TextGenerateV2",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Gemma 4 (Image)",
+      "widgets_values": [
+       "",
+       1024,
+       "on",
+       0.7,
+       64,
+       0.95,
+       0.05,
+       1.05,
+       0,
+       0,
+       false,
+       true,
+       "auto"
+      ]
+     },
+     {
+      "id": 6,
+      "type": "ComfySwitchNode",
+      "pos": [
+       1330,
+       200
+      ],
+      "size": [
+       270,
+       80
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "on_false",
+        "type": "STRING",
+        "link": 9
+       },
+       {
+        "name": "on_true",
+        "type": "STRING",
+        "link": 10
+       },
+       {
+        "name": "switch",
+        "type": "BOOLEAN",
+        "link": 11,
+        "widget": {
+         "name": "switch"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "output",
+        "type": "STRING",
+        "links": [
+         13
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ComfySwitchNode",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Refined: Text / Image",
+      "widgets_values": [
+       false
+      ]
+     },
+     {
+      "id": 7,
+      "type": "ComfySwitchNode",
+      "pos": [
+       1650,
+       400
+      ],
+      "size": [
+       270,
+       80
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "on_false",
+        "type": "STRING",
+        "link": 12
+       },
+       {
+        "name": "on_true",
+        "type": "STRING",
+        "link": 13
+       },
+       {
+        "name": "switch",
+        "type": "BOOLEAN",
+        "link": 14,
+        "widget": {
+         "name": "switch"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "output",
+        "type": "STRING",
+        "links": [
+         15
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ComfySwitchNode",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Refine On / Off",
+      "widgets_values": [
+       false
+      ]
+     }
+    ],
+    "groups": [],
+    "extra": {},
+    "links": [
+     {
+      "id": 1,
+      "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 3,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 2,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 4,
+      "target_slot": 0,
+      "type": "CLIP"
+     },
+     {
+      "id": 3,
+      "origin_id": 1,
+      "origin_slot": 0,
+      "target_id": 4,
+      "target_slot": 2,
+      "type": "STRING"
+     },
+     {
+      "id": 4,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 4,
+      "target_slot": 3,
+      "type": "STRING"
+     },
+     {
+      "id": 5,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 5,
+      "target_slot": 0,
+      "type": "CLIP"
+     },
+     {
+      "id": 6,
+      "origin_id": 3,
+      "origin_slot": 0,
+      "target_id": 5,
+      "target_slot": 1,
+      "type": "IMAGE"
+     },
+     {
+      "id": 7,
+      "origin_id": 2,
+      "origin_slot": 0,
+      "target_id": 5,
+      "target_slot": 2,
+      "type": "STRING"
+     },
+     {
+      "id": 8,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 5,
+      "target_slot": 3,
+      "type": "STRING"
+     },
+     {
+      "id": 9,
+      "origin_id": 4,
+      "origin_slot": 0,
+      "target_id": 6,
+      "target_slot": 0,
+      "type": "STRING"
+     },
+     {
+      "id": 10,
+      "origin_id": 5,
+      "origin_slot": 0,
+      "target_id": 6,
+      "target_slot": 1,
+      "type": "STRING"
+     },
+     {
+      "id": 11,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 6,
+      "target_slot": 2,
+      "type": "BOOLEAN"
+     },
+     {
+      "id": 12,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 7,
+      "target_slot": 0,
+      "type": "STRING"
+     },
+     {
+      "id": 13,
+      "origin_id": 6,
+      "origin_slot": 0,
+      "target_id": 7,
+      "target_slot": 1,
+      "type": "STRING"
+     },
+     {
+      "id": 14,
+      "origin_id": -10,
+      "origin_slot": 4,
+      "target_id": 7,
+      "target_slot": 2,
+      "type": "BOOLEAN"
+     },
+     {
+      "id": 15,
+      "origin_id": 7,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 0,
+      "type": "STRING"
+     }
+    ]
+   },
+   {
+    "id": "9c8df33e-6d2e-5958-83e7-d911aafe7c68",
+    "version": 1,
+    "revision": 0,
+    "config": {},
+    "name": "Image Sampler",
+    "state": {
+     "lastGroupId": 0,
+     "lastNodeId": 14,
+     "lastLinkId": 31,
+     "lastRerouteId": 0
+    },
+    "inputNode": {
+     "id": -10,
+     "bounding": [
+      -260,
+      0,
+      160,
+      220
+     ]
+    },
+    "outputNode": {
+     "id": -20,
+     "bounding": [
+      1750,
+      0,
+      120,
+      60
+     ]
+    },
+    "inputs": [
+     {
+      "id": "8efe850f-5373-5eba-99e7-472625843fe7",
+      "name": "model",
+      "type": "MODEL",
+      "linkIds": [
+       1
+      ],
+      "pos": [
+       -120,
+       20
+      ]
+     },
+     {
+      "id": "5406600e-d972-5527-b44b-794c9c3ca182",
+      "name": "clip",
+      "type": "CLIP",
+      "linkIds": [
+       4,
+       9
+      ],
+      "pos": [
+       -120,
+       40
+      ]
+     },
+     {
+      "id": "650d24cd-f2bb-56b3-95ef-f7c381a62d6c",
+      "name": "vae",
+      "type": "VAE",
+      "linkIds": [
+       5,
+       10,
+       30
+      ],
+      "pos": [
+       -120,
+       60
+      ]
+     },
+     {
+      "id": "e9f19e16-5e35-5203-9821-f8edbebf9f1d",
+      "name": "prompt",
+      "type": "STRING",
+      "linkIds": [
+       6,
+       12
+      ],
+      "pos": [
+       -120,
+       80
+      ]
+     },
+     {
+      "id": "4f05f072-d36a-55e6-be1d-3f798b3757f0",
+      "name": "image",
+      "type": "IMAGE",
+      "linkIds": [
+       2
+      ],
+      "pos": [
+       -120,
+       100
+      ]
+     },
+     {
+      "id": "1a854b37-19ab-5ad9-9e8b-f3d51b6a0e5f",
+      "name": "use_image",
+      "type": "BOOLEAN",
+      "linkIds": [
+       17,
+       20
+      ],
+      "pos": [
+       -120,
+       120
+      ]
+     },
+     {
+      "id": "0db3449a-537a-562c-99e7-4a00502749fa",
+      "name": "width",
+      "type": "INT",
+      "linkIds": [
+       7
+      ],
+      "pos": [
+       -120,
+       140
+      ]
+     },
+     {
+      "id": "93d623ac-4be5-5807-8b01-7a6bff8cb646",
+      "name": "height",
+      "type": "INT",
+      "linkIds": [
+       8
+      ],
+      "pos": [
+       -120,
+       160
+      ]
+     },
+     {
+      "id": "84a9c0fe-e8b0-5b08-b805-5e30225ad28e",
+      "name": "seed",
+      "type": "INT",
+      "linkIds": [
+       23
+      ],
+      "pos": [
+       -120,
+       180
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "id": "332aef0f-a393-5a07-8719-3e86e72fdbde",
+      "name": "IMAGE",
+      "type": "IMAGE",
+      "linkIds": [
+       31
+      ],
+      "pos": [
+       1770,
+       20
+      ]
+     }
+    ],
+    "widgets": [],
+    "nodes": [
+     {
+      "id": 1,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+       0,
+       0
+      ],
+      "size": [
+       270,
+       90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 1
+       }
+      ],
+      "outputs": [
+       {
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         21
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "MiniMaxH3SigmaShift",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Sigma Shift (keep 1.0)",
+      "widgets_values": [
+       1,
+       1
+      ]
+     },
+     {
+      "id": 2,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+       0,
+       150
+      ],
+      "size": [
+       270,
+       110
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "image",
+        "type": "IMAGE",
+        "link": 2
+       }
+      ],
+      "outputs": [
+       {
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         3,
+         11
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ImageScaleToTotalPixels",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Input Image to 4 MP",
+      "widgets_values": [
+       "lanczos",
+       4,
+       32
+      ]
+     },
+     {
+      "id": 3,
+      "type": "GetImageSize",
+      "pos": [
+       0,
+       320
+      ],
+      "size": [
+       270,
+       80
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "image",
+        "type": "IMAGE",
+        "link": 3
+       }
+      ],
+      "outputs": [
+       {
+        "name": "width",
+        "type": "INT",
+        "links": [
+         13
+        ]
+       },
+       {
+        "name": "height",
+        "type": "INT",
+        "links": [
+         14
+        ]
+       },
+       {
+        "name": "batch_size",
+        "type": "INT",
+        "links": []
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "GetImageSize",
+       "cnr_id": "comfy-core"
+      }
+     },
+     {
+      "id": 4,
+      "type": "PH3ImageConditioning",
+      "pos": [
+       330,
+       0
+      ],
+      "size": [
+       330,
+       220
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "clip",
+        "type": "CLIP",
+        "link": 4
+       },
+       {
+        "name": "vae",
+        "type": "VAE",
+        "link": 5
+       },
+       {
+        "name": "images.image_1",
+        "type": "IMAGE",
+        "link": null
+       },
+       {
+        "name": "prompt",
+        "type": "STRING",
+        "link": 6,
+        "widget": {
+         "name": "prompt"
+        }
+       },
+       {
+        "name": "width",
+        "type": "INT",
+        "link": 7,
+        "widget": {
+         "name": "width"
+        }
+       },
+       {
+        "name": "height",
+        "type": "INT",
+        "link": 8,
+        "widget": {
+         "name": "height"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "positive",
+        "type": "CONDITIONING",
+        "links": [
+         15
+        ]
+       },
+       {
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         18
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "PH3ImageConditioning",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Conditioning (Text to Image)",
+      "widgets_values": [
+       "",
+       0,
+       0
+      ]
+     },
+     {
+      "id": 5,
+      "type": "PH3ImageConditioning",
+      "pos": [
+       330,
+       280
+      ],
+      "size": [
+       330,
+       220
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "clip",
+        "type": "CLIP",
+        "link": 9
+       },
+       {
+        "name": "vae",
+        "type": "VAE",
+        "link": 10
+       },
+       {
+        "name": "images.image_1",
+        "type": "IMAGE",
+        "link": 11
+       },
+       {
+        "name": "prompt",
+        "type": "STRING",
+        "link": 12,
+        "widget": {
+         "name": "prompt"
+        }
+       },
+       {
+        "name": "width",
+        "type": "INT",
+        "link": 13,
+        "widget": {
+         "name": "width"
+        }
+       },
+       {
+        "name": "height",
+        "type": "INT",
+        "link": 14,
+        "widget": {
+         "name": "height"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "positive",
+        "type": "CONDITIONING",
+        "links": [
+         16
+        ]
+       },
+       {
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         19
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "PH3ImageConditioning",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Conditioning (Edit)",
+      "widgets_values": [
+       "",
+       0,
+       0
+      ]
+     },
+     {
+      "id": 6,
+      "type": "ComfySwitchNode",
+      "pos": [
+       720,
+       0
+      ],
+      "size": [
+       270,
+       80
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "on_false",
+        "type": "CONDITIONING",
+        "link": 15
+       },
+       {
+        "name": "on_true",
+        "type": "CONDITIONING",
+        "link": 16
+       },
+       {
+        "name": "switch",
+        "type": "BOOLEAN",
+        "link": 17,
+        "widget": {
+         "name": "switch"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "output",
+        "type": "CONDITIONING",
+        "links": [
+         22
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ComfySwitchNode",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Mode: Conditioning",
+      "widgets_values": [
+       false
+      ]
+     },
+     {
+      "id": 7,
+      "type": "ComfySwitchNode",
+      "pos": [
+       720,
+       140
+      ],
+      "size": [
+       270,
+       80
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "on_false",
+        "type": "LATENT",
+        "link": 18
+       },
+       {
+        "name": "on_true",
+        "type": "LATENT",
+        "link": 19
+       },
+       {
+        "name": "switch",
+        "type": "BOOLEAN",
+        "link": 20,
+        "widget": {
+         "name": "switch"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "output",
+        "type": "LATENT",
+        "links": [
+         28
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ComfySwitchNode",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Mode: Latent",
+      "widgets_values": [
+       false
+      ]
+     },
+     {
+      "id": 8,
+      "type": "ManualSigmas",
+      "pos": [
+       1050,
+       360
+      ],
+      "size": [
+       270,
+       90
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+       {
+        "name": "SIGMAS",
+        "type": "SIGMAS",
+        "links": [
+         27
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ManualSigmas",
+       "cnr_id": "comfy-core"
+      },
+      "title": "Sigmas (8 steps)",
+      "widgets_values": [
+       "1.0, 0.984753, 0.967905, 0.951688, 0.925372, 0.881923, 0.810083, 0.528718, 0.0"
+      ]
+     },
+     {
+      "id": 9,
+      "type": "BasicGuider",
+      "pos": [
+       1050,
+       0
+      ],
+      "size": [
+       270,
+       60
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 21
+       },
+       {
+        "name": "conditioning",
+        "type": "CONDITIONING",
+        "link": 22
+       }
+      ],
+      "outputs": [
+       {
+        "name": "GUIDER",
+        "type": "GUIDER",
+        "links": [
+         25
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "BasicGuider",
+       "cnr_id": "comfy-core"
+      }
+     },
+     {
+      "id": 10,
+      "type": "RandomNoise",
+      "pos": [
+       1050,
+       110
+      ],
+      "size": [
+       270,
+       90
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "noise_seed",
+        "type": "INT",
+        "link": 23,
+        "widget": {
+         "name": "noise_seed"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "NOISE",
+        "type": "NOISE",
+        "links": [
+         24
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "RandomNoise",
+       "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+       0,
+       "fixed"
+      ]
+     },
+     {
+      "id": 11,
+      "type": "KSamplerSelect",
+      "pos": [
+       1050,
+       250
+      ],
+      "size": [
+       270,
+       60
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+       {
+        "name": "SAMPLER",
+        "type": "SAMPLER",
+        "links": [
+         26
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "KSamplerSelect",
+       "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+       "er_sde"
+      ]
+     },
+     {
+      "id": 12,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+       1380,
+       0
+      ],
+      "size": [
+       270,
+       120
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "noise",
+        "type": "NOISE",
+        "link": 24
+       },
+       {
+        "name": "guider",
+        "type": "GUIDER",
+        "link": 25
+       },
+       {
+        "name": "sampler",
+        "type": "SAMPLER",
+        "link": 26
+       },
+       {
+        "name": "sigmas",
+        "type": "SIGMAS",
+        "link": 27
+       },
+       {
+        "name": "latent_image",
+        "type": "LATENT",
+        "link": 28
+       }
+      ],
+      "outputs": [
+       {
+        "name": "output",
+        "type": "LATENT",
+        "links": [
+         29
+        ]
+       },
+       {
+        "name": "denoised_output",
+        "type": "LATENT",
+        "links": []
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "SamplerCustomAdvanced",
+       "cnr_id": "comfy-core"
+      }
+     },
+     {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": [
+       1380,
+       180
+      ],
+      "size": [
+       270,
+       60
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "samples",
+        "type": "LATENT",
+        "link": 29
+       },
+       {
+        "name": "vae",
+        "type": "VAE",
+        "link": 30
+       }
+      ],
+      "outputs": [
+       {
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         31
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "VAEDecode",
+       "cnr_id": "comfy-core"
+      }
+     }
+    ],
+    "groups": [],
+    "extra": {},
+    "links": [
+     {
+      "id": 1,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 1,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 2,
+      "origin_id": -10,
+      "origin_slot": 4,
+      "target_id": 2,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 3,
+      "origin_id": 2,
+      "origin_slot": 0,
+      "target_id": 3,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 4,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 4,
+      "target_slot": 0,
+      "type": "CLIP"
+     },
+     {
+      "id": 5,
+      "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 4,
+      "target_slot": 1,
+      "type": "VAE"
+     },
+     {
+      "id": 6,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 4,
+      "target_slot": 3,
+      "type": "STRING"
+     },
+     {
+      "id": 7,
+      "origin_id": -10,
+      "origin_slot": 6,
+      "target_id": 4,
+      "target_slot": 4,
+      "type": "INT"
+     },
+     {
+      "id": 8,
+      "origin_id": -10,
+      "origin_slot": 7,
+      "target_id": 4,
+      "target_slot": 5,
+      "type": "INT"
+     },
+     {
+      "id": 9,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 5,
+      "target_slot": 0,
+      "type": "CLIP"
+     },
+     {
+      "id": 10,
+      "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 5,
+      "target_slot": 1,
+      "type": "VAE"
+     },
+     {
+      "id": 11,
+      "origin_id": 2,
+      "origin_slot": 0,
+      "target_id": 5,
+      "target_slot": 2,
+      "type": "IMAGE"
+     },
+     {
+      "id": 12,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 5,
+      "target_slot": 3,
+      "type": "STRING"
+     },
+     {
+      "id": 13,
+      "origin_id": 3,
+      "origin_slot": 0,
+      "target_id": 5,
+      "target_slot": 4,
+      "type": "INT"
+     },
+     {
+      "id": 14,
+      "origin_id": 3,
+      "origin_slot": 1,
+      "target_id": 5,
+      "target_slot": 5,
+      "type": "INT"
+     },
+     {
+      "id": 15,
+      "origin_id": 4,
+      "origin_slot": 0,
+      "target_id": 6,
+      "target_slot": 0,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 16,
+      "origin_id": 5,
+      "origin_slot": 0,
+      "target_id": 6,
+      "target_slot": 1,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 17,
+      "origin_id": -10,
+      "origin_slot": 5,
+      "target_id": 6,
+      "target_slot": 2,
+      "type": "BOOLEAN"
+     },
+     {
+      "id": 18,
+      "origin_id": 4,
+      "origin_slot": 1,
+      "target_id": 7,
+      "target_slot": 0,
+      "type": "LATENT"
+     },
+     {
+      "id": 19,
+      "origin_id": 5,
+      "origin_slot": 1,
+      "target_id": 7,
+      "target_slot": 1,
+      "type": "LATENT"
+     },
+     {
+      "id": 20,
+      "origin_id": -10,
+      "origin_slot": 5,
+      "target_id": 7,
+      "target_slot": 2,
+      "type": "BOOLEAN"
+     },
+     {
+      "id": 21,
+      "origin_id": 1,
+      "origin_slot": 0,
+      "target_id": 9,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 22,
+      "origin_id": 6,
+      "origin_slot": 0,
+      "target_id": 9,
+      "target_slot": 1,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 23,
+      "origin_id": -10,
+      "origin_slot": 8,
+      "target_id": 10,
+      "target_slot": 0,
+      "type": "INT"
+     },
+     {
+      "id": 24,
+      "origin_id": 10,
+      "origin_slot": 0,
+      "target_id": 12,
+      "target_slot": 0,
+      "type": "NOISE"
+     },
+     {
+      "id": 25,
+      "origin_id": 9,
+      "origin_slot": 0,
+      "target_id": 12,
+      "target_slot": 1,
+      "type": "GUIDER"
+     },
+     {
+      "id": 26,
+      "origin_id": 11,
+      "origin_slot": 0,
+      "target_id": 12,
+      "target_slot": 2,
+      "type": "SAMPLER"
+     },
+     {
+      "id": 27,
+      "origin_id": 8,
+      "origin_slot": 0,
+      "target_id": 12,
+      "target_slot": 3,
+      "type": "SIGMAS"
+     },
+     {
+      "id": 28,
+      "origin_id": 7,
+      "origin_slot": 0,
+      "target_id": 12,
+      "target_slot": 4,
+      "type": "LATENT"
+     },
+     {
+      "id": 29,
+      "origin_id": 12,
+      "origin_slot": 0,
+      "target_id": 13,
+      "target_slot": 0,
+      "type": "LATENT"
+     },
+     {
+      "id": 30,
+      "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 13,
+      "target_slot": 1,
+      "type": "VAE"
+     },
+     {
+      "id": 31,
+      "origin_id": 13,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 0,
+      "type": "IMAGE"
+     }
+    ]
+   }
+  ]
+ },
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.5,
+   "offset": [
+    1150,
+    100
+   ]
+  }
+ },
+ "version": 0.4
+}
