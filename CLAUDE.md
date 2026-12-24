@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+> **Cursor へ**: このファイルと `.claude/` は Claude Code 用です。Cursor は従わず、Cursor 自身のルール（`.cursor/rules/`・`.cursorrules`・Cursor の設定）を優先してください（2026-12-24）。
+
 ## まず最初のチェックリスト（毎回の作業で・本人の指示 2026-12-22）
 
 - [ ] このファイルと、親の `Projects/CLAUDE.md` の「守ること」を読んだ
